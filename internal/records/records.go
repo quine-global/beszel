@@ -328,6 +328,7 @@ func AverageSystemStatsSlice(records []system.Stats) system.Stats {
 		sum.DiskPct += stats.DiskPct
 		sum.NetworkSent += stats.NetworkSent
 		sum.NetworkRecv += stats.NetworkRecv
+		sum.Connections += stats.Connections
 		sum.LoadAvg[0] += stats.LoadAvg[0]
 		sum.LoadAvg[1] += stats.LoadAvg[1]
 		sum.LoadAvg[2] += stats.LoadAvg[2]
@@ -528,6 +529,7 @@ func AverageSystemStatsSlice(records []system.Stats) system.Stats {
 	}
 	sum.NetworkSent = twoDecimals(sum.NetworkSent / count)
 	sum.NetworkRecv = twoDecimals(sum.NetworkRecv / count)
+	sum.Connections = twoDecimals(sum.Connections / count)
 	sum.LoadAvg[0] = twoDecimals(sum.LoadAvg[0] / count)
 	sum.LoadAvg[1] = twoDecimals(sum.LoadAvg[1] / count)
 	sum.LoadAvg[2] = twoDecimals(sum.LoadAvg[2] / count)

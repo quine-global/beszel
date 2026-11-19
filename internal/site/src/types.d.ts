@@ -105,6 +105,8 @@ export interface SystemStats {
 	cpus?: number[]
 	/** load average */
 	la?: [number, number, number]
+	/** open tcp connections on the agent's CONNECTION_PORTS */
+	conn?: number
 	/** memory bytes [total, used, buffer + cache, zfs arc] */
 	mem?: [number, number, number, number]
 	/** max used memory (bytes) */
