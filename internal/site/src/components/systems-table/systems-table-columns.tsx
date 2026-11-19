@@ -16,6 +16,7 @@ import {
 	ServerIcon,
 	TerminalSquareIcon,
 	WifiIcon,
+	CableIcon,
 } from "lucide-react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
 import { BatteryState, ConnectionType, connectionTypeLabels, MeterState, SystemStatus } from "@/lib/enums"
@@ -217,6 +218,23 @@ export function SystemsTableColumns(viewMode: "table" | "grid"): ColumnDef<Syste
 						))}
 					</div>
 				)
+			},
+		},
+		{
+			// Open TCP connections on the agent's CONNECTION_PORTS: only for
+			// agents that count them.
+			accessorFn: ({ info, status }) => (status !== SystemStatus.Up ? undefined : info.conn),
+			id: "connections",
+			name: () => t`Connections`,
+			size: 0,
+			Icon: CableIcon,
+			header: sortableHeader,
+			cell(info: CellContext<SystemRecord, unknown>) {
+				const value = info.getValue() as number | undefined
+				if (value === undefined) {
+					return null
+				}
+				return <span className="tabular-nums">{Math.round(value)}</span>
 			},
 		},
 		{
