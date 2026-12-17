@@ -54,16 +54,16 @@ type Stats struct {
 	CpuCoresUsage     Uint8Slice           `json:"cpus,omitempty" cbor:"34,keyasint,omitempty"` // per-core busy usage [CPU0..]
 	DiskIoStats       [6]float64           `json:"dios,omitzero" cbor:"35,keyasint,omitzero"`   // [read time %, write time %, io utilization %, r_await ms, w_await ms, weighted io %]
 	// Ours (quine-global/beszel), numbered far above upstream's so its new fields don't collide (36 did in 0.21).
-	Connections       float64              `json:"conn,omitzero" cbor:"100,keyasint,omitzero"`   // open TCP connections on the agent's CONNECTION_PORTS
-	MaxDiskIoStats    [6]float64           `json:"diosm,omitzero" cbor:"-"`                     // max values for DiskIoStats
-	Fans              map[string]uint16    `json:"f,omitempty" cbor:"36,keyasint,omitempty"`
-	Batteries         map[string]uint8     `json:"bats,omitempty" cbor:"37,keyasint,omitempty"`
-	ZfsPools          map[string]*ZfsPool  `json:"z,omitempty" cbor:"39,keyasint,omitempty"`  // ZFS pool metrics, keyed by pool name
-	DiskIOTotal       [2]uint64            `json:"diot,omitzero" cbor:"38,keyasint,omitzero"` // [total read bytes, total write bytes] cumulative device counters
-	WiFi              map[string]int8      `json:"wf,omitempty" cbor:"40,keyasint,omitempty"` // RSSI dBm keyed by interface; unavailable readings omitted
-	MemBytes          [4]uint64            `json:"mem,omitzero" cbor:"41,keyasint,omitzero"`  // [total, used, buff/cache, zfs arc] bytes
-	MaxMemBytes       uint64               `json:"memm,omitzero" cbor:"-"`                    // max used memory bytes
-	SwapBytes         [2]uint64            `json:"swap,omitzero" cbor:"42,keyasint,omitzero"` // [total, used] bytes
+	Connections    float64             `json:"conn,omitzero" cbor:"100,keyasint,omitzero"` // open TCP connections on the agent's CONNECTION_PORTS
+	MaxDiskIoStats [6]float64          `json:"diosm,omitzero" cbor:"-"`                    // max values for DiskIoStats
+	Fans           map[string]uint16   `json:"f,omitempty" cbor:"36,keyasint,omitempty"`
+	Batteries      map[string]uint8    `json:"bats,omitempty" cbor:"37,keyasint,omitempty"`
+	ZfsPools       map[string]*ZfsPool `json:"z,omitempty" cbor:"39,keyasint,omitempty"`  // ZFS pool metrics, keyed by pool name
+	DiskIOTotal    [2]uint64           `json:"diot,omitzero" cbor:"38,keyasint,omitzero"` // [total read bytes, total write bytes] cumulative device counters
+	WiFi           map[string]int8     `json:"wf,omitempty" cbor:"40,keyasint,omitempty"` // RSSI dBm keyed by interface; unavailable readings omitted
+	MemBytes       [4]uint64           `json:"mem,omitzero" cbor:"41,keyasint,omitzero"`  // [total, used, buff/cache, zfs arc] bytes
+	MaxMemBytes    uint64              `json:"memm,omitzero" cbor:"-"`                    // max used memory bytes
+	SwapBytes      [2]uint64           `json:"swap,omitzero" cbor:"42,keyasint,omitzero"` // [total, used] bytes
 }
 
 // ZfsPool holds per-pool ZFS metrics for a single collection interval.
@@ -199,7 +199,7 @@ type Info struct {
 	WiFi           map[string]WiFi    `json:"wf,omitempty" cbor:"26,keyasint,omitempty"`  // connected Wi-Fi interfaces
 	SystemdLogs    bool               `json:"jl,omitzero" cbor:"27,keyasint,omitempty"`   // agent can read the system journal
 	// Ours (quine-global/beszel), numbered far above upstream's so its new fields don't collide (24 did in 0.21).
-	Connections    float64            `json:"conn,omitzero" cbor:"100,keyasint,omitzero"` // open TCP connections on the agent's CONNECTION_PORTS
+	Connections float64 `json:"conn,omitzero" cbor:"100,keyasint,omitzero"` // open TCP connections on the agent's CONNECTION_PORTS
 }
 
 // Data that does not change during process lifetime and is not needed in All Systems table
